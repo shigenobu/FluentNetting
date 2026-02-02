@@ -22,7 +22,7 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        FnLogger.Verbose = true;
+        // FnLogger.Verbose = true;
 
         var server = new FnServer(new ExampleCallback())
         {
@@ -52,24 +52,24 @@ public class Program
             "tag.example2",
             new Dictionary<string, object> {["hello"] = "world2"}
         );
-
+        
         // Serilog
         // https://www.nuget.org/packages/Serilog.Sinks.Fluentd/
-        var options = new FluentdSinkOptions(
-            "localhost", 24224, "tag.example1");
-        var log = new LoggerConfiguration().WriteTo.Fluentd(options).CreateLogger();
-        log.Information("hello {0}!", "world1");
+        // var options = new FluentdSinkOptions(
+        //     "localhost", 24224, "tag.example1");
+        // var log = new LoggerConfiguration().WriteTo.Fluentd(options).CreateLogger();
+        // log.Information("hello {0}!", "world1");
 
         // FluentdClient.Sharp
         // https://www.nuget.org/packages/FluentdClient.Sharp/
         // (notice) CustomMessagePackSerializer is below.
-        using (var client = new FluentdClient.Sharp.FluentdClient(
-                   "localhost", 24224, new CustomMessagePackSerializer()))
-        {
-            await client.ConnectAsync();
-            await client.SendAsync("tag.example3",
-                new Dictionary<string, object> {["hello"] = "world3"});
-        }
+        // using (var client = new FluentdClient.Sharp.FluentdClient(
+        //            "localhost", 24224, new CustomMessagePackSerializer()))
+        // {
+        //     await client.ConnectAsync();
+        //     await client.SendAsync("tag.example3",
+        //         new Dictionary<string, object> {["hello"] = "world3"});
+        // }
     }
 }
 

@@ -1,4 +1,4 @@
-FROM fluent/fluentd:v1.14-debian-1 as common
+FROM fluent/fluentd:v1.16-debian-1 as common
 
 # --------------------
 # user root
