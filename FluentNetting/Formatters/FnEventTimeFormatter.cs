@@ -6,6 +6,7 @@ using MessagePack.Formatters;
 
 namespace FluentNetting.Formatters;
 
+[ExcludeFormatterFromSourceGeneratedResolver]
 public sealed class FnEventTimeFormatter : IMessagePackFormatter<DateTimeOffset>
 {
     public void Serialize(ref MessagePackWriter writer, DateTimeOffset value, MessagePackSerializerOptions options)

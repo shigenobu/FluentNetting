@@ -3,6 +3,7 @@ using MessagePack.Formatters;
 
 namespace FluentNetting.Formatters;
 
+[ExcludeFormatterFromSourceGeneratedResolver]
 public sealed class FnPackedForwardModeFormatter : IMessagePackFormatter<FnPackedForwardMode>
 {
     private static readonly FnEventModeFormatter EventModeFormatter = new();

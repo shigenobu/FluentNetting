@@ -8,6 +8,7 @@ using MessagePack.Formatters;
 
 namespace FluentNetting.Formatters;
 
+[ExcludeFormatterFromSourceGeneratedResolver]
 public sealed class FnCompressedEventStreamFormatter : IMessagePackFormatter<List<FnEntry>>
 {
     public void Serialize(ref MessagePackWriter writer, List<FnEntry> value, MessagePackSerializerOptions options)

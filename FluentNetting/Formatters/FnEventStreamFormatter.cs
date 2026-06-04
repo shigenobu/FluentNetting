@@ -5,6 +5,7 @@ using MessagePack.Formatters;
 
 namespace FluentNetting.Formatters;
 
+[ExcludeFormatterFromSourceGeneratedResolver]
 public sealed class FnEventStreamFormatter : IMessagePackFormatter<List<FnEntry>>
 {
     public void Serialize(ref MessagePackWriter writer, List<FnEntry> value, MessagePackSerializerOptions options)

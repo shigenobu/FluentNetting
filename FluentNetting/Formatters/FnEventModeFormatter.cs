@@ -8,6 +8,7 @@ using MessagePack.Formatters;
 
 namespace FluentNetting.Formatters;
 
+[ExcludeFormatterFromSourceGeneratedResolver]
 public sealed class FnEventModeFormatter : IMessagePackFormatter<BaseFnEventMode>
 {
     private static readonly FnEventTimeFormatter EventTimeFormatter = new();
